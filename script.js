@@ -1,21 +1,21 @@
-const bags = [
-    { id: 1, brand: "Nike", quantity: 20, pricePerItem: 20, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" },
-    { id: 2, brand: "Adidas", quantity: 25, pricePerItem: 22, image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80" },
-    { id: 3, brand: "Puma", quantity: 10, pricePerItem: 15, image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" },
-    { id: 4, brand: "Reebok", quantity: 30, pricePerItem: 18, image: "https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&w=800&q=80" },
-    { id: 5, brand: "Under Armour", quantity: 12, pricePerItem: 25, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" },
-    { id: 6, brand: "Fila", quantity: 40, pricePerItem: 12, image: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=800&q=80" },
-    { id: 7, brand: "Vans", quantity: 15, pricePerItem: 17, image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80" },
-    { id: 8, brand: "Converse", quantity: 22, pricePerItem: 19, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" },
-    { id: 9, brand: "New Balance", quantity: 18, pricePerItem: 21, image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80" },
-    { id: 10, brand: "Kappa", quantity: 9, pricePerItem: 16, image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" }
+const men_section = [
+    { id: 1, brand: "Nike", quantity: 20, pricePerItem: 20, image: "https://i.pinimg.com/736x/61/3a/11/613a11e0242673128a66c008b2d0e492.jpg" },
+    { id: 2, brand: "Adidas", quantity: 25, pricePerItem: 22, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRphC-vWnMTvCloPSkIaeqKEfSRjRN9Om30Kcu20aCDbfioBqjh4EucMmNA&s=10" },
+    { id: 3, brand: "Puma", quantity: 10, pricePerItem: 15, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" }
+];
+
+const women_section = [
+    { id: 4, brand: "Coach", quantity: 30, pricePerItem: 18, image: "https://coach.scene7.com/is/image/Coach/cv933_imxhe_a0" },
+    { id: 5, brand: "Gucci", quantity: 12, pricePerItem: 25, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80" },
+    { id: 6, brand: "Prada", quantity: 40, pricePerItem: 12, image: "https://cdn.salla.sa/DGdDlG/4abfa8fb-7fef-4253-99a6-4c46d5cff56d-1000x1000-PAbaMZiHB7M0emvIMcq3URMdFELQfk8qTVBnYdLq.jpg" }
 ];
 
 let activeBag = null;
-const store = document.getElementById('store');
 
-function render() {
-    store.innerHTML = '';
+function renderCategory(containerId, bags) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
     bags.forEach(bag => {
         const div = document.createElement('div');
         div.className = 'card';
@@ -26,8 +26,13 @@ function render() {
             <p>Stock: ${bag.quantity}</p>
         `;
         div.onclick = () => openModal(bag);
-        store.appendChild(div);
+        container.appendChild(div);
     });
+}
+
+function render() {
+    renderCategory('men-store', men_section);
+    renderCategory('women-store', women_section);
 }
 
 function openModal(bag) {
