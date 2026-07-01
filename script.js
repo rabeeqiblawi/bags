@@ -26,10 +26,16 @@ function renderCategory(containerId, bags) {
         const div = document.createElement('div');
         div.className = 'card';
         div.innerHTML = `
+            <div class="card-label">${bag.brand}</div>
             <img src="${bag.image}" alt="${bag.brand} Bag" class="bag-image">
-            <h3>${bag.brand}</h3>
-            <p>Price: $${bag.pricePerItem}</p>
-            <p>Stock: ${bag.quantity}</p>
+            <div class="card-content">
+                <h3>${bag.brand}</h3>
+                <p class="brand-tag">Premium style for every day.</p>
+                <div class="card-meta">
+                    <span class="price">$${bag.pricePerItem}</span>
+                    <span class="stock">${bag.quantity > 0 ? `${bag.quantity} left` : 'Out of stock'}</span>
+                </div>
+            </div>
         `;
         div.onclick = () => openModal(bag);
         container.appendChild(div);
@@ -63,7 +69,9 @@ function processPurchase() {
     if (qty > activeBag.quantity) {
         alert("Not enough stock!");
     } else {
+        activeBag.quantity -= qty;
         alert(`Total cost: $${qty * activeBag.pricePerItem}\nPayment method: ${method}`);
+        render();
         closeModal();
     }
 }
