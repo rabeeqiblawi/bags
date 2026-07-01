@@ -10,6 +10,12 @@ const women_section = [
     { id: 6, brand: "Prada", quantity: 40, pricePerItem: 12, image: "https://cdn.salla.sa/DGdDlG/4abfa8fb-7fef-4253-99a6-4c46d5cff56d-1000x1000-PAbaMZiHB7M0emvIMcq3URMdFELQfk8qTVBnYdLq.jpg" }
 ];
 
+const kids_section = [
+    { id: 7, brand: "Timberland", quantity: 18, pricePerItem: 14, image: "https://assets.timberland.com/images/t_img/f_auto,h_1300,e_sharpen:60,w_1300/dpr_2.0/v1719379625/TB012909713-ALT10/Junior-Timberland-Premium-6Inch-Waterproof-Boot-TBL-Wheat-Nubuck-ALT10.png" },
+    { id: 8, brand: "The North Face", quantity: 22, pricePerItem: 16, image: "https://www.bfgcdn.com/1500_1500_90/508-0617/the-north-face-youths-court-jester-kids-backpack-detail-6.jpg" },
+    { id: 9, brand: "adidas", quantity: 12, pricePerItem: 13, image: "https://media.azadea.com/i/davinci/A7_JQ4378_ONE__A701_ONE__101__01?$prd_medium$&fmt=auto" }
+];
+
 let activeBag = null;
 
 function renderCategory(containerId, bags) {
@@ -33,6 +39,7 @@ function renderCategory(containerId, bags) {
 function render() {
     renderCategory('men-store', men_section);
     renderCategory('women-store', women_section);
+    renderCategory('kids-store', kids_section);
 }
 
 function openModal(bag) {
